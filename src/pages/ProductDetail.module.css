@@ -1,0 +1,151 @@
+.page {
+  padding: 40px 24px 80px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--steel);
+  margin-bottom: 32px;
+}
+
+.breadcrumb a {
+  color: var(--steel);
+}
+
+.breadcrumb a:hover {
+  color: var(--gold-dark);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+
+.mainImage {
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--gold-light);
+  margin-bottom: 12px;
+}
+
+.mainImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbs {
+  display: flex;
+  gap: 10px;
+}
+
+.thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 4px;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbActive {
+  border-color: var(--gold);
+}
+
+.info h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.rating {
+  font-size: 14px;
+  color: var(--gold-dark);
+  margin-bottom: 18px;
+}
+
+.rating span {
+  color: var(--steel);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.current {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.original {
+  font-size: 17px;
+  color: var(--steel);
+  text-decoration: line-through;
+}
+
+.description {
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  border: 1px solid var(--gold);
+  background: var(--gold-light);
+  padding: 6px 10px;
+  border-radius: 2px;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--steel);
+}
+
+.related {
+  margin-top: 96px;
+}
+
+.related h2 {
+  font-size: 24px;
+  margin-bottom: 28px;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 20px;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .relatedGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
