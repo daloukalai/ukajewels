@@ -7,7 +7,7 @@ const usps = [
   { title: 'Anti-Tarnish', detail: 'Keeps its shine, wear after wear' },
   { title: '316L Stainless Steel', detail: 'Surgical-grade, hypoallergenic base' },
   { title: '18K Gold PVD', detail: 'Durable coating that resists fading' },
-  { title: 'Waterproof', detail: 'Shower, swim, sweat — no problem' },
+  { title: 'Water & Sweat Resistant', detail: 'Built for everyday wear' },
 ];
 
 export default function Footer() {

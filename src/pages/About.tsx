@@ -16,8 +16,8 @@ const pillars = [
     body: 'No more green fingers or dull, cloudy chains. Every UKA piece keeps its shine through sweat, humidity, and time.',
   },
   {
-    title: 'Waterproof by Design',
-    body: 'Shower in it, swim in it, forget it’s even there. Our finish is engineered to handle real, everyday life.',
+    title: 'Water & Sweat Resistant',
+    body: 'Hand-washing, humid days, a workout — our finish is built to handle the sweat and splashes of real, everyday life.',
   },
 ];
 

@@ -4,11 +4,11 @@ import { categories, products } from '../data/products';
 import { BRAND, IMAGES, whatsappLink } from '../data/site';
 import styles from './Home.module.css';
 
-const strip = ['Anti-Tarnish', '316L Stainless Steel', '18K Gold PVD Coated', 'Waterproof'];
+const strip = ['Anti-Tarnish', '316L Stainless Steel', '18K Gold PVD Coated', 'Water & Sweat Resistant'];
 
 const testimonials = [
   {
-    quote: "I've worn my kada in the shower and the pool for two months — still looks brand new.",
+    quote: "I've worn my kada every day for two months — sweat, humidity, hand-washing — and it still looks brand new.",
     name: 'Priya S.',
   },
   {
@@ -108,7 +108,7 @@ export default function Home() {
               stainless steel — the same alloy used in implants — and bonds it with an 18K gold
               Physical Vapour Deposition (PVD) coating that’s many times more durable than
               traditional plating. The result: jewellery that keeps its colour through sweat,
-              showers, and swims.
+              splashes, and everyday wear.
             </p>
             <Link to="/about" className="btn btn-outline">
               Learn About Our Craft

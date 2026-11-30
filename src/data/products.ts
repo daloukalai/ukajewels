@@ -48,9 +48,9 @@ export const products: Product[] = [
     originalPrice: 1199,
     rating: 4.6,
     reviewCount: 89,
-    badges: [...CORE_BADGES, 'Waterproof'],
+    badges: [...CORE_BADGES, 'Water & Sweat Resistant'],
     description:
-      'A flat herringbone chain with a soft, liquid drape. Solid 18K gold PVD coating over 316L steel keeps it bright through daily wear, sweat, and swims.',
+      'A flat herringbone chain with a soft, liquid drape. Solid 18K gold PVD coating over 316L steel keeps it bright through daily wear, sweat, and splashes.',
     images: [img('uka-necklace-2a'), img('uka-necklace-2b')],
   },
   {
@@ -72,7 +72,7 @@ export const products: Product[] = [
     price: 899,
     rating: 4.7,
     reviewCount: 121,
-    badges: [...CORE_BADGES, 'Waterproof'],
+    badges: [...CORE_BADGES, 'Water & Sweat Resistant'],
     description:
       'A chunky Cuban-link bracelet with a secure lobster clasp. Built to take a beating — 316L stainless steel core with a rich 18K gold PVD finish.',
     images: [img('uka-bracelet-1a'), img('uka-bracelet-1b')],
@@ -97,7 +97,7 @@ export const products: Product[] = [
     price: 1299,
     rating: 4.9,
     reviewCount: 158,
-    badges: [...CORE_BADGES, 'Waterproof'],
+    badges: [...CORE_BADGES, 'Water & Sweat Resistant'],
     description:
       'Round-cut cubic zirconia set edge-to-edge on a secure stainless steel setting. Everyday sparkle without the upkeep of fine jewellery.',
     images: [img('uka-bracelet-3a'), img('uka-bracelet-3b')],
@@ -122,7 +122,7 @@ export const products: Product[] = [
     originalPrice: 799,
     rating: 4.6,
     reviewCount: 74,
-    badges: [...CORE_BADGES, 'Waterproof'],
+    badges: [...CORE_BADGES, 'Water & Sweat Resistant'],
     description:
       'A gentle drop silhouette with a movable charm for everyday sparkle. Finished with 18K gold PVD for lasting colour.',
     images: [img('uka-earring-2a'), img('uka-earring-2b')],
