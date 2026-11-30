@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { categories } from '../data/products';
 import { BRAND, BRAND_TAGLINE, IMAGES, WHATSAPP_DISPLAY, whatsappLink } from '../data/site';
 import styles from './Footer.module.css';
 
@@ -48,10 +49,12 @@ export default function Footer() {
 
         <div className={styles.linksCol}>
           <p className={styles.colHeading}>Shop</p>
-          <Link to="/shop">All Jewellery</Link>
-          <Link to="/shop">Rings</Link>
-          <Link to="/shop">Necklaces</Link>
-          <Link to="/shop">Bracelets</Link>
+          <Link to="/shop">Shop All</Link>
+          {categories.map((cat) => (
+            <Link key={cat.value} to={`/shop?category=${cat.value}`}>
+              {cat.label}
+            </Link>
+          ))}
         </div>
 
         <div className={styles.linksCol}>

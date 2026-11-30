@@ -4,18 +4,11 @@ import { categories, products } from '../data/products';
 import { BRAND, IMAGES, whatsappLink } from '../data/site';
 import styles from './Home.module.css';
 
-const categoryImages: Record<string, string> = {
-  rings: 'https://picsum.photos/seed/uka-cat-rings/500/600',
-  necklaces: 'https://picsum.photos/seed/uka-cat-necklaces/500/600',
-  bracelets: 'https://picsum.photos/seed/uka-cat-bracelets/500/600',
-  earrings: 'https://picsum.photos/seed/uka-cat-earrings/500/600',
-};
-
 const strip = ['Anti-Tarnish', '316L Stainless Steel', '18K Gold PVD Coated', 'Waterproof'];
 
 const testimonials = [
   {
-    quote: "I've worn my ring in the shower and the pool for two months — still looks brand new.",
+    quote: "I've worn my kada in the shower and the pool for two months — still looks brand new.",
     name: 'Priya S.',
   },
   {
@@ -75,8 +68,12 @@ export default function Home() {
         <h2 className={styles.sectionTitle}>Shop by Category</h2>
         <div className={styles.categoryGrid}>
           {categories.map((cat) => (
-            <Link key={cat.value} to="/shop" className={styles.categoryTile}>
-              <img src={categoryImages[cat.value]} alt={cat.label} />
+            <Link
+              key={cat.value}
+              to={`/shop?category=${cat.value}`}
+              className={styles.categoryTile}
+            >
+              <img src={cat.image} alt={cat.label} loading="lazy" />
               <span>{cat.label}</span>
             </Link>
           ))}

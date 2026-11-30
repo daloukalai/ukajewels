@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
-import { categories, products, type Category } from '../data/products';
+import { categories, isCategory, products, type Category } from '../data/products';
 import styles from './Shop.module.css';
 
 const priceBands = [
@@ -10,12 +11,24 @@ const priceBands = [
 ];
 
 export default function Shop() {
-  const [activeCategories, setActiveCategories] = useState<Category[]>([]);
+  // Selected categories live in the URL (?category=earrings&category=necklaces)
+  // so category links from the home page and footer open the shop pre-filtered.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeCategories = useMemo(
+    () => searchParams.getAll('category').filter(isCategory),
+    [searchParams],
+  );
   const [activePriceBand, setActivePriceBand] = useState<string | null>(null);
 
+  const setActiveCategories = (next: Category[]) => {
+    setSearchParams({ category: next }, { replace: true });
+  };
+
   const toggleCategory = (value: Category) => {
-    setActiveCategories((prev) =>
-      prev.includes(value) ? prev.filter((c) => c !== value) : [...prev, value],
+    setActiveCategories(
+      activeCategories.includes(value)
+        ? activeCategories.filter((c) => c !== value)
+        : [...activeCategories, value],
     );
   };
 
@@ -38,7 +51,7 @@ export default function Shop() {
   return (
     <div className={`container ${styles.page}`}>
       <div className={styles.header}>
-        <h1>Shop All Jewellery</h1>
+        <h1>Shop the Collection</h1>
         <p>{filtered.length} products</p>
       </div>
 

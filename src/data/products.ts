@@ -1,4 +1,4 @@
-export type Category = 'rings' | 'necklaces' | 'bracelets' | 'earrings';
+export type Category = 'earrings' | 'necklaces' | 'bracelets' | 'hair-accessories';
 
 export interface Product {
   id: string;
@@ -22,44 +22,6 @@ const img = (seed: string) => `https://picsum.photos/seed/${seed}/700/700`;
 export const CORE_BADGES = ['Anti-Tarnish', '316L Stainless Steel', '18K Gold PVD'];
 
 export const products: Product[] = [
-  {
-    id: 'aurora-band-ring',
-    name: 'Aurora Band Ring',
-    category: 'rings',
-    price: 29,
-    originalPrice: 39,
-    rating: 4.8,
-    reviewCount: 142,
-    badges: [...CORE_BADGES, 'Waterproof'],
-    description:
-      'A clean, minimal band ring with a mirror-polish finish. Built on 316L surgical-grade stainless steel and finished with genuine 18K gold PVD coating for a colour that resists fading, chipping, and tarnish — even in water.',
-    images: [img('uka-ring-1a'), img('uka-ring-1b'), img('uka-ring-1c')],
-  },
-  {
-    id: 'stacked-signet-ring',
-    name: 'Stacked Signet Ring',
-    category: 'rings',
-    price: 34,
-    rating: 4.7,
-    reviewCount: 98,
-    badges: CORE_BADGES,
-    description:
-      'A bold signet silhouette designed to be stacked or worn solo. Hypoallergenic 316L stainless steel base with a warm 18K gold PVD finish that holds its colour wear after wear.',
-    images: [img('uka-ring-2a'), img('uka-ring-2b')],
-  },
-  {
-    id: 'pave-eternity-ring',
-    name: 'Pavé Eternity Ring',
-    category: 'rings',
-    price: 42,
-    originalPrice: 52,
-    rating: 4.9,
-    reviewCount: 211,
-    badges: [...CORE_BADGES, 'Waterproof'],
-    description:
-      'A full circle of pavé-set cubic zirconia on a durable stainless steel band. Everyday sparkle that survives the shower, the gym, and the beach.',
-    images: [img('uka-ring-3a'), img('uka-ring-3b')],
-  },
   {
     id: 'orbit-pendant-necklace',
     name: 'Orbit Pendant Necklace',
@@ -110,8 +72,8 @@ export const products: Product[] = [
     images: [img('uka-bracelet-1a'), img('uka-bracelet-1b')],
   },
   {
-    id: 'beaded-chain-bracelet',
-    name: 'Beaded Chain Bracelet',
+    id: 'twisted-rope-kada',
+    name: 'Twisted Rope Kada',
     category: 'bracelets',
     price: 27,
     originalPrice: 34,
@@ -119,7 +81,7 @@ export const products: Product[] = [
     reviewCount: 67,
     badges: CORE_BADGES,
     description:
-      'Delicate beaded links paired with a fine cable chain for a subtle, everyday stack piece that never needs polishing.',
+      'A classic open kada with a twisted-rope texture that catches the light. Solid 316L steel with an 18K gold PVD finish — slips on easily and keeps its shine every day.',
     images: [img('uka-bracelet-2a'), img('uka-bracelet-2b')],
   },
   {
@@ -171,13 +133,66 @@ export const products: Product[] = [
       'Three staple studs — a classic ball, a bezel CZ, and a tiny bar — designed to be mixed, matched, and worn every single day.',
     images: [img('uka-earring-3a'), img('uka-earring-3b')],
   },
+  {
+    id: 'gold-claw-clip',
+    name: 'Gold Claw Clip',
+    category: 'hair-accessories',
+    price: 18,
+    rating: 4.8,
+    reviewCount: 96,
+    badges: CORE_BADGES,
+    description:
+      'A sleek, modern claw clip with a strong spring grip for everyday up-dos. Finished in 18K gold PVD so it stays bright, wash after wash.',
+    images: [img('uka-hair-1a'), img('uka-hair-1b')],
+  },
+  {
+    id: 'pearl-hair-comb',
+    name: 'Pearl Floral Hair Comb',
+    category: 'hair-accessories',
+    price: 24,
+    originalPrice: 30,
+    rating: 4.9,
+    reviewCount: 58,
+    badges: CORE_BADGES,
+    description:
+      'A traditional floral hair comb accented with faux pearls — perfect for buns, braids, and festive looks. Crafted in tradition, styled for today.',
+    images: [img('uka-hair-2a'), img('uka-hair-2b')],
+  },
+  {
+    id: 'minimal-hair-pin-set',
+    name: 'Minimal Hair Pin Set (3-Pack)',
+    category: 'hair-accessories',
+    price: 15,
+    rating: 4.7,
+    reviewCount: 81,
+    badges: CORE_BADGES,
+    description:
+      'Three slim gold hair pins — a plain bar, a pearl tip, and a twisted wave — to mix and match for effortless everyday styling.',
+    images: [img('uka-hair-3a'), img('uka-hair-3b')],
+  },
 ];
 
-export const categories: { value: Category; label: string }[] = [
-  { value: 'rings', label: 'Rings' },
-  { value: 'necklaces', label: 'Necklaces' },
-  { value: 'bracelets', label: 'Bracelets' },
-  { value: 'earrings', label: 'Earrings' },
+// Category thumbnails are free stock photos (Unsplash License), cropped to 3:4:
+//   earrings          https://unsplash.com/photos/5S0IV03f0i8
+//   necklaces         https://unsplash.com/photos/QwRwbZe6dWc
+//   bracelets         https://unsplash.com/photos/aldDZePniqg
+//   hair-accessories  https://unsplash.com/photos/33uwuDvK0Hk
+export const categories: { value: Category; label: string; image: string }[] = [
+  { value: 'earrings', label: 'Earrings', image: '/images/categories/earrings.webp' },
+  { value: 'necklaces', label: 'Chains & Necklaces', image: '/images/categories/necklaces.webp' },
+  {
+    value: 'bracelets',
+    label: 'Bracelets & Kadas',
+    image: '/images/categories/bracelets.webp',
+  },
+  {
+    value: 'hair-accessories',
+    label: 'Hair Accessories',
+    image: '/images/categories/hair-accessories.webp',
+  },
 ];
+
+export const isCategory = (value: string | null): value is Category =>
+  categories.some((c) => c.value === value);
 
 export const getProductById = (id: string) => products.find((p) => p.id === id);
