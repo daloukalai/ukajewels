@@ -13,4 +13,5 @@ export const IMAGES = {
   heroMobile: '/images/hero-mobile-900.webp',
   roundLogo: '/images/round-logo-600.webp',
   logoMark: '/images/logo-mark-160.webp',
+  why316l: '/images/why-316l.webp', // stock: unsplash.com/photos/R_pIyT1KF80
 };

@@ -22,7 +22,10 @@ const testimonials = [
 ];
 
 export default function Home() {
-  const featured = products.slice(0, 8);
+  // Two bestsellers from each category so every category is represented.
+  const featured = categories.flatMap((cat) =>
+    products.filter((p) => p.category === cat.value).slice(0, 2),
+  );
 
   return (
     <div>
@@ -97,8 +100,9 @@ export default function Home() {
       <section className={styles.story}>
         <div className={`container ${styles.storyInner}`}>
           <img
-            src="https://picsum.photos/seed/uka-story/700/700"
-            alt={`${BRAND} craftsmanship`}
+            src={IMAGES.why316l}
+            alt={`${BRAND} 18K gold PVD chain on 316L stainless steel`}
+            loading="lazy"
             className={styles.storyImage}
           />
           <div className={styles.storyText}>

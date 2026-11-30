@@ -21,28 +21,44 @@ const rupees = new Intl.NumberFormat('en-IN', {
 });
 export const formatPrice = (amount: number) => rupees.format(amount);
 
-// Placeholder stock photography — swap the `seed-*` picsum URLs for real
-// Cloudinary URLs once product photography is uploaded.
-const img = (seed: string) => `https://picsum.photos/seed/${seed}/700/700`;
+// Placeholder stock photography (Unsplash License) — replace with real product
+// photos (or CDN URLs) once product photography is ready. Sources (unsplash.com/photos/<id>):
+//   paperclip-chain HJHWDLUIV5w · chunky-link-necklace o0nZa1M_CKE · layered-dainty MathVC0jaJw
+//   chunky-link-bracelet oO0JAOJhquk · kada-set WFonAPTKxCU · charm-bracelet y7xmVsIXNUI
+//   huggie DRbPrVTyTyA · chunky-hoop 77vl4dH6KKQ · twisted-hoop 5ngCICAXiH0
+//   claw-clip Qkgw06Lja3M · leaf-comb N7zxyNRpeDs · floral-pins 650cwER_Wco
+const img = (id: string) => `/images/products/${id}.webp`;
 
 export const CORE_BADGES = ['Anti-Tarnish', '316L Stainless Steel', '18K Gold PVD'];
 
 export const products: Product[] = [
   {
-    id: 'orbit-pendant-necklace',
-    name: 'Orbit Pendant Necklace',
+    id: 'paperclip-chain-necklace',
+    name: 'Paperclip Chain Necklace',
+    category: 'necklaces',
+    price: 799,
+    rating: 4.9,
+    reviewCount: 234,
+    badges: CORE_BADGES,
+    description:
+      'A modern paperclip-link chain that sits delicately at the collarbone. Wear it solo or layer it — 316L steel with 18K gold PVD keeps it bright every day.',
+    images: [img('paperclip-chain-necklace')],
+  },
+  {
+    id: 'chunky-link-necklace',
+    name: 'Chunky Link Necklace',
     category: 'necklaces',
     price: 1099,
     rating: 4.8,
     reviewCount: 176,
     badges: CORE_BADGES,
     description:
-      'A sculptural open-circle pendant on a fine curb chain. Anti-tarnish 316L stainless steel construction means no green tint, no fading — just everyday shine.',
-    images: [img('uka-necklace-1a'), img('uka-necklace-1b'), img('uka-necklace-1c')],
+      'A bold, polished chain-link necklace that instantly lifts a plain tee or a blazer. Solid 316L steel core with a rich 18K gold PVD finish that resists tarnish.',
+    images: [img('chunky-link-necklace')],
   },
   {
-    id: 'layered-herringbone-necklace',
-    name: 'Layered Herringbone Necklace',
+    id: 'layered-dainty-necklace',
+    name: 'Layered Dainty Necklace',
     category: 'necklaces',
     price: 899,
     originalPrice: 1199,
@@ -50,36 +66,36 @@ export const products: Product[] = [
     reviewCount: 89,
     badges: [...CORE_BADGES, 'Water & Sweat Resistant'],
     description:
-      'A flat herringbone chain with a soft, liquid drape. Solid 18K gold PVD coating over 316L steel keeps it bright through daily wear, sweat, and splashes.',
-    images: [img('uka-necklace-2a'), img('uka-necklace-2b')],
+      'Three fine chains in graduated lengths for an effortless layered look. 18K gold PVD over 316L steel keeps every strand bright through daily wear, sweat, and splashes.',
+    images: [img('layered-dainty-necklace')],
   },
   {
-    id: 'initial-coin-necklace',
-    name: 'Initial Coin Necklace',
-    category: 'necklaces',
-    price: 799,
-    rating: 4.9,
-    reviewCount: 234,
-    badges: CORE_BADGES,
-    description:
-      'A personal, everyday piece: a hand-stamped initial on a brushed coin pendant. Comes on an adjustable anti-tarnish chain that layers beautifully.',
-    images: [img('uka-necklace-3a'), img('uka-necklace-3b')],
-  },
-  {
-    id: 'linked-cuban-bracelet',
-    name: 'Linked Cuban Bracelet',
+    id: 'chunky-link-bracelet',
+    name: 'Chunky Link Bracelet',
     category: 'bracelets',
     price: 899,
     rating: 4.7,
     reviewCount: 121,
     badges: [...CORE_BADGES, 'Water & Sweat Resistant'],
     description:
-      'A chunky Cuban-link bracelet with a secure lobster clasp. Built to take a beating — 316L stainless steel core with a rich 18K gold PVD finish.',
-    images: [img('uka-bracelet-1a'), img('uka-bracelet-1b')],
+      'A statement rolo-link bracelet with a secure clasp. Built to take everyday wear — 316L stainless steel with a high-shine 18K gold PVD finish.',
+    images: [img('chunky-link-bracelet')],
   },
   {
-    id: 'twisted-rope-kada',
-    name: 'Twisted Rope Kada',
+    id: 'classic-gold-kada-set',
+    name: 'Classic Gold Kada (Set of 3)',
+    category: 'bracelets',
+    price: 1299,
+    rating: 4.9,
+    reviewCount: 158,
+    badges: CORE_BADGES,
+    description:
+      'Three sleek, high-polish kadas to stack or wear on their own. Hypoallergenic 316L steel with 18K gold PVD — no fading, no green marks.',
+    images: [img('classic-gold-kada-set')],
+  },
+  {
+    id: 'dainty-charm-bracelet',
+    name: 'Dainty Charm Bracelet',
     category: 'bracelets',
     price: 649,
     originalPrice: 849,
@@ -87,20 +103,8 @@ export const products: Product[] = [
     reviewCount: 67,
     badges: CORE_BADGES,
     description:
-      'A classic open kada with a twisted-rope texture that catches the light. Solid 316L steel with an 18K gold PVD finish — slips on easily and keeps its shine every day.',
-    images: [img('uka-bracelet-2a'), img('uka-bracelet-2b')],
-  },
-  {
-    id: 'tennis-bracelet',
-    name: 'Classic Tennis Bracelet',
-    category: 'bracelets',
-    price: 1299,
-    rating: 4.9,
-    reviewCount: 158,
-    badges: [...CORE_BADGES, 'Water & Sweat Resistant'],
-    description:
-      'Round-cut cubic zirconia set edge-to-edge on a secure stainless steel setting. Everyday sparkle without the upkeep of fine jewellery.',
-    images: [img('uka-bracelet-3a'), img('uka-bracelet-3b')],
+      'A fine chain bracelet scattered with tiny heart, star and coin charms. Light, delicate and anti-tarnish — perfect for everyday stacking.',
+    images: [img('dainty-charm-bracelet')],
   },
   {
     id: 'huggie-hoop-earrings',
@@ -111,33 +115,33 @@ export const products: Product[] = [
     reviewCount: 203,
     badges: CORE_BADGES,
     description:
-      'Snug, lightweight huggie hoops for everyday wear. Hypoallergenic 316L stainless steel posts are gentle on sensitive ears.',
-    images: [img('uka-earring-1a'), img('uka-earring-1b')],
+      'Snug, lightweight huggie hoops for everyday wear. Hypoallergenic 316L stainless steel is gentle on sensitive ears.',
+    images: [img('huggie-hoop-earrings')],
   },
   {
-    id: 'drop-charm-earrings',
-    name: 'Drop Charm Earrings',
+    id: 'chunky-hoop-earrings',
+    name: 'Chunky Hoop Earrings',
+    category: 'earrings',
+    price: 699,
+    rating: 4.9,
+    reviewCount: 189,
+    badges: [...CORE_BADGES, 'Water & Sweat Resistant'],
+    description:
+      'Bold, rounded hoops with a mirror-polish finish that catches the light. Surprisingly lightweight, with 18K gold PVD for lasting colour.',
+    images: [img('chunky-hoop-earrings')],
+  },
+  {
+    id: 'twisted-hoop-earrings',
+    name: 'Twisted Hoop Earrings',
     category: 'earrings',
     price: 599,
     originalPrice: 799,
     rating: 4.6,
     reviewCount: 74,
-    badges: [...CORE_BADGES, 'Water & Sweat Resistant'],
-    description:
-      'A gentle drop silhouette with a movable charm for everyday sparkle. Finished with 18K gold PVD for lasting colour.',
-    images: [img('uka-earring-2a'), img('uka-earring-2b')],
-  },
-  {
-    id: 'stud-set-earrings',
-    name: 'Everyday Stud Set (3-Pack)',
-    category: 'earrings',
-    price: 699,
-    rating: 4.9,
-    reviewCount: 189,
     badges: CORE_BADGES,
     description:
-      'Three staple studs — a classic ball, a bezel CZ, and a tiny bar — designed to be mixed, matched, and worn every single day.',
-    images: [img('uka-earring-3a'), img('uka-earring-3b')],
+      'Rope-twisted hoops that add texture and shine to any look. Anti-tarnish 316L steel with an 18K gold PVD finish.',
+    images: [img('twisted-hoop-earrings')],
   },
   {
     id: 'gold-claw-clip',
@@ -149,11 +153,11 @@ export const products: Product[] = [
     badges: CORE_BADGES,
     description:
       'A sleek, modern claw clip with a strong spring grip for everyday up-dos. Finished in 18K gold PVD so it stays bright, wash after wash.',
-    images: [img('uka-hair-1a'), img('uka-hair-1b')],
+    images: [img('gold-claw-clip')],
   },
   {
-    id: 'pearl-hair-comb',
-    name: 'Pearl Floral Hair Comb',
+    id: 'golden-leaf-hair-comb',
+    name: 'Golden Leaf Hair Comb',
     category: 'hair-accessories',
     price: 549,
     originalPrice: 699,
@@ -161,20 +165,20 @@ export const products: Product[] = [
     reviewCount: 58,
     badges: CORE_BADGES,
     description:
-      'A traditional floral hair comb accented with faux pearls — perfect for buns, braids, and festive looks. Crafted in tradition, styled for today.',
-    images: [img('uka-hair-2a'), img('uka-hair-2b')],
+      'A fan of sculpted golden leaves with a pearl-centred flower — made for buns, braids and festive looks. Crafted in tradition, styled for today.',
+    images: [img('golden-leaf-hair-comb')],
   },
   {
-    id: 'minimal-hair-pin-set',
-    name: 'Minimal Hair Pin Set (3-Pack)',
+    id: 'floral-hair-pins',
+    name: 'Floral Hair Pins (Set of 5)',
     category: 'hair-accessories',
-    price: 299,
+    price: 449,
     rating: 4.7,
     reviewCount: 81,
     badges: CORE_BADGES,
     description:
-      'Three slim gold hair pins — a plain bar, a pearl tip, and a twisted wave — to mix and match for effortless everyday styling.',
-    images: [img('uka-hair-3a'), img('uka-hair-3b')],
+      'Traditional gold floral pins with delicate hanging charms, perfect for jasmine-adorned braids and celebrations.',
+    images: [img('floral-hair-pins')],
   },
 ];
 
