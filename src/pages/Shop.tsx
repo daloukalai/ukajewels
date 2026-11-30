@@ -5,9 +5,9 @@ import { categories, isCategory, products, type Category } from '../data/product
 import styles from './Shop.module.css';
 
 const priceBands = [
-  { id: 'under-25', label: 'Under $25', test: (p: number) => p < 25 },
-  { id: '25-40', label: '$25 to $40', test: (p: number) => p >= 25 && p <= 40 },
-  { id: 'above-40', label: 'Above $40', test: (p: number) => p > 40 },
+  { id: 'under-500', label: 'Under ₹500', test: (p: number) => p < 500 },
+  { id: '500-1000', label: '₹500 to ₹1,000', test: (p: number) => p >= 500 && p <= 1000 },
+  { id: 'above-1000', label: 'Above ₹1,000', test: (p: number) => p > 1000 },
 ];
 
 export default function Shop() {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
-import { CURRENCY, getProductById, products } from '../data/products';
+import { formatPrice, getProductById, products } from '../data/products';
 import styles from './ProductDetail.module.css';
 
 export default function ProductDetail() {
@@ -52,13 +52,11 @@ export default function ProductDetail() {
 
           <div className={styles.price}>
             <span className={styles.current}>
-              {CURRENCY}
-              {product.price}
+              {formatPrice(product.price)}
             </span>
             {hasDiscount && (
               <span className={styles.original}>
-                {CURRENCY}
-                {product.originalPrice}
+                {formatPrice(product.originalPrice!)}
               </span>
             )}
           </div>
@@ -74,8 +72,7 @@ export default function ProductDetail() {
           </div>
 
           <button type="button" className="btn btn-primary" disabled title="Coming soon">
-            Add to Cart — {CURRENCY}
-            {product.price}
+            Add to Cart — {formatPrice(product.price)}
           </button>
           <p className={styles.note}>Checkout is coming soon. This is a preview storefront.</p>
         </div>

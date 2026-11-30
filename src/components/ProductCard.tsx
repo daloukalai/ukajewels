@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Product } from '../data/products';
-import { CURRENCY } from '../data/products';
+import { formatPrice } from '../data/products';
 import styles from './ProductCard.module.css';
 
 export default function ProductCard({ product }: { product: Product }) {
@@ -19,13 +19,11 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <div className={styles.price}>
           <span className={styles.current}>
-            {CURRENCY}
-            {product.price}
+            {formatPrice(product.price)}
           </span>
           {hasDiscount && (
             <span className={styles.original}>
-              {CURRENCY}
-              {product.originalPrice}
+              {formatPrice(product.originalPrice!)}
             </span>
           )}
         </div>
