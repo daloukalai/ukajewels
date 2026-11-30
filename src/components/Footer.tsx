@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { BRAND, BRAND_TAGLINE, IMAGES, WHATSAPP_DISPLAY, whatsappLink } from '../data/site';
 import styles from './Footer.module.css';
 
 const usps = [
@@ -22,11 +23,27 @@ export default function Footer() {
 
       <div className={`container ${styles.grid}`}>
         <div className={styles.about}>
-          <p className={styles.brand}>UKA Jewelleries</p>
+          <img
+            src={IMAGES.roundLogo}
+            alt={`${BRAND} logo`}
+            width={96}
+            height={96}
+            className={styles.roundLogo}
+            loading="lazy"
+          />
+          <p className={styles.brand}>{BRAND}</p>
           <p className={styles.tagline}>
-            Everyday fine jewellery in 316L stainless steel with 18K gold PVD coating —
-            anti-tarnish, waterproof, made to last.
+            Anti-tarnish jewellery &amp; hair accessories in 316L steel with 18K gold PVD
+            coating. {BRAND_TAGLINE}
           </p>
+          <a
+            href={whatsappLink()}
+            className={styles.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp: {WHATSAPP_DISPLAY}
+          </a>
         </div>
 
         <div className={styles.linksCol}>
@@ -59,7 +76,7 @@ export default function Footer() {
       </div>
 
       <div className={`container ${styles.bottom}`}>
-        <p>&copy; {new Date().getFullYear()} UKA Jewelleries. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} {BRAND}. All rights reserved.</p>
       </div>
     </footer>
   );

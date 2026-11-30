@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { WHATSAPP_DISPLAY, whatsappLink } from '../data/site';
 import styles from './Contact.module.css';
 
 export default function Contact() {
@@ -45,6 +46,19 @@ export default function Contact() {
         </form>
 
         <div className={styles.details}>
+          <div>
+            <h2>WhatsApp (fastest)</h2>
+            <p>{WHATSAPP_DISPLAY} · WhatsApp only, no calls</p>
+            <a
+              href={whatsappLink()}
+              className="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ marginTop: 12 }}
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
           <div>
             <h2>Email</h2>
             <p>hello@ukajewels.com</p>

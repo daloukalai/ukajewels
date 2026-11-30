@@ -1,46 +1,34 @@
 .hero {
-  position: relative;
-  height: 70vh;
-  min-height: 460px;
-  background-size: cover;
-  background-position: center;
+  background: #f7ecd6;
+  border-bottom: 1px solid var(--border);
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1983 / 793;
+}
+
+.heroActions {
   display: flex;
-  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px;
 }
 
-.heroOverlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(28, 27, 25, 0.75) 0%, rgba(28, 27, 25, 0.25) 100%);
+/* The desktop banner already lists these features; only show the strip on mobile. */
+@media (min-width: 701px) {
+  .strip {
+    display: none;
+  }
 }
 
-.heroContent {
-  position: relative;
-  max-width: 620px;
-  color: var(--white);
-}
-
-.heroKicker {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  margin-bottom: 16px;
-}
-
-.heroTitle {
-  color: var(--white);
-  font-size: 48px;
-  line-height: 1.15;
-  margin-bottom: 18px;
-}
-
-.heroSubtitle {
-  font-size: 16px;
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 28px;
-  max-width: 480px;
+@media (max-width: 700px) {
+  .heroImage {
+    aspect-ratio: 2 / 1;
+  }
 }
 
 .strip {
@@ -201,9 +189,5 @@
 
   .testimonials {
     grid-template-columns: 1fr;
-  }
-
-  .heroTitle {
-    font-size: 34px;
   }
 }

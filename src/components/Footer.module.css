@@ -37,6 +37,26 @@
   margin-bottom: 12px;
 }
 
+.roundLogo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+.whatsapp {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.whatsapp:hover {
+  color: var(--white);
+}
+
 .tagline {
   font-size: 14px;
   color: rgba(236, 223, 196, 0.7);

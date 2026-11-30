@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { BRAND, IMAGES } from '../data/site';
 import styles from './About.module.css';
 
 const pillars = [
@@ -24,14 +25,24 @@ export default function About() {
   return (
     <div className={styles.page}>
       <section className={`container ${styles.hero}`}>
-        <p className={styles.kicker}>Our Story</p>
-        <h1>Jewellery that keeps up with your life</h1>
-        <p className={styles.lead}>
-          UKA Jewelleries was founded on a simple frustration: fine-looking jewellery that
-          couldn’t survive everyday life. Rings that turned fingers green. Chains that faded
-          after a few showers. We set out to build a collection that looks like fine jewellery
-          and lives like it too.
-        </p>
+        <img
+          src={IMAGES.roundLogo}
+          alt={`${BRAND} logo`}
+          width={300}
+          height={300}
+          className={styles.heroLogo}
+        />
+        <div>
+          <p className={styles.kicker}>Our Story</p>
+          <h1>Jewellery that keeps up with your life</h1>
+          <p className={styles.lead}>
+            {BRAND} was founded on a simple frustration: fine-looking jewellery that
+            couldn’t survive everyday life. Rings that turned fingers green. Chains that faded
+            after a few showers. We set out to build a collection that looks like fine jewellery
+            and lives like it too. Today we bring the same care to our hair accessories —
+            crafted in tradition, styled for today.
+          </p>
+        </div>
       </section>
 
       <section className={`container ${styles.pillars}`}>
@@ -47,7 +58,7 @@ export default function About() {
         <div className={`container ${styles.ctaInner}`}>
           <h2>Ready to build a collection that lasts?</h2>
           <Link to="/shop" className="btn btn-primary">
-            Shop UKA Jewelleries
+            Shop {BRAND}
           </Link>
         </div>
       </section>

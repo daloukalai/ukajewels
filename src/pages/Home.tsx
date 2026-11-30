@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { categories, products } from '../data/products';
+import { BRAND, IMAGES, whatsappLink } from '../data/site';
 import styles from './Home.module.css';
-
-const heroImage = 'https://picsum.photos/seed/uka-hero/1600/900';
 
 const categoryImages: Record<string, string> = {
   rings: 'https://picsum.photos/seed/uka-cat-rings/500/600',
@@ -34,18 +33,33 @@ export default function Home() {
 
   return (
     <div>
-      <section className={styles.hero} style={{ backgroundImage: `url(${heroImage})` }}>
-        <div className={styles.heroOverlay} />
-        <div className={`container ${styles.heroContent}`}>
-          <p className={styles.heroKicker}>Anti-Tarnish · 18K Gold PVD</p>
-          <h1 className={styles.heroTitle}>Everyday jewellery, built to outlast the day</h1>
-          <p className={styles.heroSubtitle}>
-            Crafted in 316L surgical-grade stainless steel and finished with genuine 18K gold PVD
-            coating — no fading, no flaking, no green skin.
-          </p>
+      <section className={styles.hero}>
+        <h1 className="visually-hidden">
+          {BRAND} — Anti-Tarnish Jewellery &amp; Hair Accessories
+        </h1>
+        <picture>
+          <source media="(max-width: 700px)" srcSet={IMAGES.heroMobile} />
+          <img
+            className={styles.heroImage}
+            src={IMAGES.heroDesktop}
+            srcSet={`${IMAGES.heroDesktopSmall} 1200w, ${IMAGES.heroDesktop} 1983w`}
+            sizes="100vw"
+            alt={`${BRAND} — anti-tarnish jewelleries and hair accessories in 316L steel with 18K gold PVD coating`}
+            fetchPriority="high"
+          />
+        </picture>
+        <div className={`container ${styles.heroActions}`}>
           <Link to="/shop" className="btn btn-primary">
             Shop the Collection
           </Link>
+          <a
+            href={whatsappLink()}
+            className="btn btn-outline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chat on WhatsApp
+          </a>
         </div>
       </section>
 
@@ -87,7 +101,7 @@ export default function Home() {
         <div className={`container ${styles.storyInner}`}>
           <img
             src="https://picsum.photos/seed/uka-story/700/700"
-            alt="UKA Jewelleries craftsmanship"
+            alt={`${BRAND} craftsmanship`}
             className={styles.storyImage}
           />
           <div className={styles.storyText}>

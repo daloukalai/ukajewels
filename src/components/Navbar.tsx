@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { IMAGES } from '../data/site';
 import styles from './Navbar.module.css';
 
 const links = [
@@ -16,7 +17,10 @@ export default function Navbar() {
     <header className={styles.header}>
       <div className={`container ${styles.bar}`}>
         <NavLink to="/" className={styles.logo} onClick={() => setOpen(false)}>
-          UKA <span>Jewelleries</span>
+          <img src={IMAGES.logoMark} alt="" width={44} height={44} className={styles.logoMark} />
+          <span className={styles.logoText}>
+            UKA <span>Collections</span>
+          </span>
         </NavLink>
 
         <nav className={`${styles.nav} ${open ? styles.navOpen : ''}`}>

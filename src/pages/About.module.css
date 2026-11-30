@@ -1,6 +1,15 @@
 .hero {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 48px;
+  align-items: center;
   padding: 72px 24px 56px;
-  max-width: 720px;
+}
+
+.heroLogo {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
 }
 
 .kicker {
@@ -63,6 +72,16 @@
 }
 
 @media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .heroLogo {
+    max-width: 220px;
+  }
+
   .pillars {
     grid-template-columns: 1fr;
   }
