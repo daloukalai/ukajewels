@@ -1,13 +1,53 @@
 import { useState } from 'react';
-import { WHATSAPP_DISPLAY, whatsappLink } from '../data/site';
+import {
+  BRAND,
+  CONTACT_FORM_ACCESS_KEY,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  WHATSAPP_DISPLAY,
+  whatsappLink,
+} from '../data/site';
 import styles from './Contact.module.css';
 
-export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-  const handleSubmit = (e: React.FormEvent) => {
+export default function Contact() {
+  const [status, setStatus] = useState<Status>('idle');
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    // Honeypot: real visitors never see or tick this hidden box.
+    if (data.get('botcheck')) return;
+
+    if (!CONTACT_FORM_ACCESS_KEY) {
+      setStatus('error');
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: CONTACT_FORM_ACCESS_KEY,
+          subject: `New message from the ${BRAND} website`,
+          from_name: `${BRAND} website`,
+          name: data.get('name'),
+          email: data.get('email'),
+          message: data.get('message'),
+        }),
+      });
+      const json = (await res.json()) as { success?: boolean };
+      if (!res.ok || !json.success) throw new Error('Send failed');
+      form.reset();
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -19,13 +59,20 @@ export default function Contact() {
 
       <div className={styles.layout}>
         <form className={styles.form} onSubmit={handleSubmit}>
-          {submitted ? (
+          {status === 'sent' ? (
             <p className={styles.success}>
-              Thanks for reaching out! This is a preview site, so messages aren&rsquo;t sent yet —
-              but the real inbox is coming soon.
+              Thank you! Your message has been sent — we&rsquo;ll get back to you soon.
             </p>
           ) : (
             <>
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="visually-hidden"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
               <label className={styles.field}>
                 Name
                 <input type="text" name="name" required />
@@ -38,8 +85,14 @@ export default function Contact() {
                 Message
                 <textarea name="message" rows={5} required />
               </label>
-              <button type="submit" className="btn btn-primary">
-                Send Message
+              {status === 'error' && (
+                <p className={styles.error} role="alert">
+                  Sorry, your message couldn&rsquo;t be sent right now. Please message us on
+                  WhatsApp at {WHATSAPP_DISPLAY} instead.
+                </p>
+              )}
+              <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Send Message'}
               </button>
             </>
           )}
@@ -60,16 +113,17 @@ export default function Contact() {
             </a>
           </div>
           <div>
-            <h2>Email</h2>
-            <p>hello@ukajewels.com</p>
-          </div>
-          <div>
             <h2>Support Hours</h2>
             <p>Mon–Sat, 10am–6pm</p>
           </div>
           <div>
-            <h2>Follow Along</h2>
-            <p>Instagram · Facebook · Pinterest</p>
+            <h2>Follow Us</h2>
+            <p>
+              Instagram:{' '}
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                {INSTAGRAM_HANDLE}
+              </a>
+            </p>
           </div>
         </div>
       </div>

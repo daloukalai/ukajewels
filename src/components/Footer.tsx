@@ -1,6 +1,14 @@
 import { Link } from 'react-router-dom';
 import { categories } from '../data/products';
-import { BRAND, BRAND_TAGLINE, IMAGES, WHATSAPP_DISPLAY, whatsappLink } from '../data/site';
+import {
+  BRAND,
+  BRAND_TAGLINE,
+  IMAGES,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  WHATSAPP_DISPLAY,
+  whatsappLink,
+} from '../data/site';
 import styles from './Footer.module.css';
 
 const usps = [
@@ -64,17 +72,16 @@ export default function Footer() {
         </div>
 
         <div className={styles.newsletter}>
-          <p className={styles.colHeading}>Stay in the loop</p>
-          <p className={styles.newsletterCopy}>New drops and offers, straight to your inbox.</p>
-          <form
-            className={styles.newsletterForm}
-            onSubmit={(e) => e.preventDefault()}
+          <p className={styles.colHeading}>Follow Us</p>
+          <p className={styles.newsletterCopy}>New drops, styling ideas and offers on Instagram.</p>
+          <a
+            href={INSTAGRAM_URL}
+            className={styles.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <input type="email" placeholder="Your email" aria-label="Email address" required />
-            <button type="submit" className="btn btn-primary">
-              Join
-            </button>
-          </form>
+            Instagram {INSTAGRAM_HANDLE}
+          </a>
         </div>
       </div>
 
